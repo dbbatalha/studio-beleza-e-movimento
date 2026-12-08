@@ -1,0 +1,388 @@
+<title>Studio Beleza e Movimento</title>
+<link rel="icon" href="logo_bem_preta.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Preto e branco, como a logo do studio, com o laranja só nas palavras em itálico e na fita. Os níveis do quadro vão do claro (iniciante) ao escuro (inter/avançado). */
+:root{
+  --papel:#f6f6f4; --papel2:#e9e9e6; --tinta:#0b0b0b; --tinta2:#5c5c5a; --linha:#d8d8d4;
+  --azul:#d9573b; --azul-claro:#d9d9d6; --marinho:#0b0b0b; --marinho2:#1d1d1c; --sobre:#f6f6f4;
+  --n1:#f2f2f0; --n2:#b4b4b1; --n3:#5e5e5c; --n4:#2e2e2d;
+  --disp:'Anton',Impact,'Arial Narrow',sans-serif; --serif:'Instrument Serif',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--papel);color:var(--tinta);font-family:var(--sans);font-size:16px;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+.g{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.lim{max-width:1240px;margin:0 auto}
+.rot{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--tinta2)}
+.disp{font-family:var(--disp);text-transform:uppercase;line-height:.88;font-weight:400}
+.it{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;font-weight:400}
+.btn{display:inline-flex;align-items:center;gap:.6em;background:var(--tinta);color:#fff;text-decoration:none;border:0;
+  padding:.95em 1.4em;border-radius:999px;font:600 .9rem var(--sans);cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{background:var(--azul);transform:translateY(-2px)}
+.btn.claro{background:var(--papel);color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.btn.claro:hover{background:var(--tinta);color:#fff}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--papel) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--papel)}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:12px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marca img{display:block;width:auto;height:44px}
+.marca span{display:flex;align-items:baseline;gap:6px}
+.marca b{font-family:var(--disp);font-weight:400;font-size:1.25rem;text-transform:uppercase}
+.marca i{font-family:var(--serif);font-size:1.25rem}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-size:.9rem;font-weight:500;position:relative}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1.5px;background:var(--azul);transition:right .25s}
+nav a:hover::after{right:0}
+@media (max-width:960px){nav{display:none}}
+@media (max-width:560px){header .btn{padding:.7em 1em;font-size:.8rem}.marca b,.marca i{font-size:1.05rem}}
+@media (max-width:420px){.marca span{display:none}}
+
+/* abertura */
+.abre{position:relative;overflow:hidden}
+.abre-grid{display:block;gap:20px;align-items:end}
+.abre-txt{padding-block:56px 44px;position:relative;z-index:2}
+.abre h1{font-size:clamp(3rem,13vw,12.5rem);margin:0}
+.abre h1 .l2{display:block;padding-left:12vw}
+.abre h1 .it{font-size:.62em;color:var(--azul);margin-right:.08em}
+.abre .lead{font-family:var(--serif);font-size:clamp(1.4rem,2.3vw,1.85rem);line-height:1.15;margin:26px 0 0;max-width:24ch}
+.abre-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.foto-casal{position:relative;z-index:2;align-self:stretch;min-height:520px;border-radius:6px 6px 0 0;overflow:hidden;background:#1a1a1a;margin-top:40px}
+.foto-casal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+.foto-casal figcaption{position:absolute;left:16px;bottom:14px;color:#fff;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.foto-casal figcaption i{font-family:var(--serif);text-transform:none;letter-spacing:0;font-size:1.3rem;display:block;font-weight:400}
+.fita{position:absolute;inset:0;z-index:1;pointer-events:none}
+.fita path{fill:none;stroke-linecap:round;stroke-dasharray:2600;stroke-dashoffset:2600}
+.fita .f1{stroke:var(--azul);stroke-width:3;animation:traca 3.2s .3s cubic-bezier(.6,0,.2,1) forwards}
+.fita .f2{stroke:#a5a5a2;stroke-width:1.5;animation:traca 3.6s .6s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes traca{to{stroke-dashoffset:0}}
+.abre-pe{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-block:28px 30px;position:relative;z-index:2}
+.abre-pe p{margin:.3em 0 0;font-size:.95rem}
+@media (max-width:860px){.abre-grid{grid-template-columns:1fr}.foto-casal{min-height:440px;margin-top:0}.abre-txt{padding-bottom:28px}.abre h1 .l2{padding-left:0}.abre-pe{grid-template-columns:1fr 1fr}}
+
+.corre{background:var(--marinho);color:#fff;overflow:hidden;padding-block:18px}
+.corre-tr{display:flex;width:max-content;animation:corre 40s linear infinite}
+.corre span{font-family:var(--disp);text-transform:uppercase;font-size:2.1rem;padding-inline:22px;white-space:nowrap}
+.corre span.it{font-family:var(--serif);text-transform:none;color:var(--azul);font-size:2.2rem}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+section{padding-block:96px}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.cab h2{font-size:clamp(2.8rem,7vw,5.6rem);margin:.15em 0 0}
+.cab h2 .it{color:var(--azul)}
+.cab p{max-width:40ch;margin:0;color:var(--tinta2)}
+
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--tinta)}
+.num{padding:22px 20px 26px 0;border-right:1px solid var(--linha)}
+.num:last-child{border-right:0}
+.num+.num{padding-left:20px}
+.num b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(3rem,6vw,5rem);line-height:1}
+.num span{font-size:.92rem;color:var(--tinta2)}
+@media (max-width:760px){.nums{grid-template-columns:1fr 1fr}.num:nth-child(2){border-right:0}.num:nth-child(3){padding-left:0}.num:nth-child(n+3){border-top:1px solid var(--linha)}}
+
+.mods{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--linha);border:1px solid var(--linha)}
+.mod{background:var(--papel);padding:24px 20px 24px;position:relative;min-height:230px;display:flex;flex-direction:column;transition:background .3s,color .3s}
+.mod::before{content:attr(data-n);position:absolute;right:16px;top:12px;font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--tinta2)}
+.mod h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:1.85rem;line-height:.95;margin:0 0 10px;padding-right:22px}
+.mod p{margin:0 0 16px;color:var(--tinta2);font-size:.9rem}
+.mod .quando{margin-top:auto;font-size:.8rem;display:flex;flex-direction:column;gap:5px}
+.mod .quando span{display:flex;align-items:center;gap:7px}
+.mod:hover{background:var(--marinho);color:#fff}
+.mod:hover p,.mod:hover::before{color:#b4b4b1}
+@media (max-width:1100px){.mods{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.mods{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.mods{grid-template-columns:1fr}}
+.bola{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 1px #8a8a87}
+.b1{background:var(--n1)}.b2{background:var(--n2)}.b3{background:var(--n3)}.b4{background:var(--n4)}
+
+.prof{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.prof figure{margin:0;border-radius:6px;overflow:hidden;background:#1a1a1a;aspect-ratio:4/5}
+.prof figure img{width:100%;height:100%;object-fit:cover;object-position:60% 30%;display:block}
+.prof h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(2.6rem,6vw,4.6rem);line-height:.92;margin:.2em 0 .3em}
+.prof h3 .it{color:var(--azul);font-size:.7em}
+.prof p{color:var(--tinta2);max-width:46ch}
+.prof ul{list-style:none;padding:0;margin:22px 0 28px;border-top:1px solid var(--linha)}
+.prof li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--linha);font-size:.95rem}
+.prof li span:last-child{color:var(--tinta2)}
+@media (max-width:820px){.prof{grid-template-columns:1fr;gap:28px}}
+
+.escuro{background:var(--marinho);color:var(--sobre)}
+.escuro .rot,.escuro .cab p{color:#a5a5a2}
+.escuro .cab h2 .it{color:var(--azul)}
+.tab-wrap{overflow-x:auto;margin-inline:-4px;padding:4px}
+.quadro{display:grid;grid-template-columns:64px repeat(6,minmax(130px,1fr));gap:6px;min-width:880px}
+.quadro .dia{background:#f6f6f4;color:#0b0b0b;text-align:center;padding:12px 6px;font-weight:600;border-radius:3px;text-transform:lowercase;font-family:var(--serif);font-size:1.35rem}
+.quadro .hora{background:#f6f6f4;color:#0b0b0b;display:grid;place-items:center;font-family:var(--disp);font-size:1.4rem;border-radius:3px}
+.quadro .cel{min-height:64px;border-radius:3px;background:var(--marinho2);display:grid;place-items:center;text-align:center;padding:8px;font-size:.95rem;font-weight:500;transition:transform .2s}
+.quadro .cel:not(:empty):hover{transform:scale(1.04)}
+.quadro .v{background:#161615}
+.quadro .c1{background:var(--n1);color:#0b0b0b}.quadro .c2{background:var(--n2);color:#0b0b0b}.quadro .c3{background:var(--n3);color:#fff}.quadro .c4{background:var(--n4);color:#fff;box-shadow:inset 0 0 0 1.5px #8a8a87}
+.legenda{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:26px;font-size:.95rem}
+.legenda span{display:flex;align-items:center;gap:10px}
+.legenda .bola{width:16px;height:16px}
+.dica-rolar{display:none;font-size:.8rem;color:#a5a5a2;margin-top:10px}
+@media (max-width:900px){.dica-rolar{display:block}}
+
+.alterna{display:inline-flex;background:var(--papel2);border-radius:999px;padding:4px;gap:4px;flex-wrap:wrap}
+.alterna button{font:600 .85rem var(--sans);border:0;border-radius:999px;padding:.6em 1.05em;cursor:pointer;background:transparent;color:var(--tinta)}
+.alterna button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.alterna em{font-style:normal;color:var(--azul);margin-left:.35em}
+.alterna button[aria-pressed="true"] em{color:var(--azul-claro)}
+.planos{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.plano{border:1px solid var(--linha);border-radius:6px;padding:24px 20px;display:flex;flex-direction:column;background:#fff}
+.plano.livre{background:var(--marinho);color:#fff;border-color:var(--marinho)}
+.plano.livre .sub,.plano.livre .eco{color:#b4b4b1}
+.plano h3{margin:0;font-size:1.05rem}
+.plano h3 small{display:block;font-weight:500;color:var(--tinta2);font-size:.85rem}
+.plano.livre h3 small{color:#b4b4b1}
+.plano .preco{font-family:var(--disp);font-size:3.1rem;line-height:1;margin:18px 0 6px;white-space:nowrap}
+.plano .preco sup{font-family:var(--sans);font-size:.95rem;vertical-align:top;margin-right:4px;position:relative;top:.55em}
+.plano .sub{font-size:.85rem;color:var(--tinta2);margin:0}
+.plano .eco{font-size:.8rem;color:var(--tinta);font-weight:600;margin:4px 0 0;min-height:1.3em}
+.plano .btn{margin-top:22px;justify-content:center}
+.plano.livre .btn{background:#fff;color:#0b0b0b}
+.plano.livre .btn:hover{background:#d9d9d6;color:#0b0b0b}
+@media (max-width:1100px){.planos{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:720px){.planos{grid-template-columns:1fr 1fr}}
+@media (max-width:460px){.planos{grid-template-columns:1fr}}
+.extras{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;border-top:1px solid var(--tinta)}
+.extras div{padding:18px 20px 4px 0}
+.extras div+div{padding-left:20px;border-left:1px solid var(--linha)}
+.extras b{font-family:var(--disp);font-weight:400;font-size:2.2rem;display:block;line-height:1.1}
+.extras span{font-size:.9rem;color:var(--tinta2)}
+@media (max-width:640px){.extras{grid-template-columns:1fr}.extras div+div{padding-left:0;border-left:0;border-top:1px solid var(--linha)}}
+
+.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:48px}
+details{border-top:1px solid var(--tinta)}
+details:last-child{border-bottom:1px solid var(--tinta)}
+summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-size:1.1rem;font-weight:500;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-family:var(--serif);font-size:2rem;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg);color:var(--azul)}
+details p{margin:0 0 22px;color:var(--tinta2);max-width:62ch}
+@media (max-width:820px){.faq{grid-template-columns:1fr;gap:20px}}
+
+.fim{background:var(--tinta);color:#fff;padding-block:80px 40px;position:relative;overflow:hidden}
+.fim::before{content:"";position:absolute;right:-20%;top:-30%;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 62%);pointer-events:none}
+.fim .lim{position:relative}
+.fim h2{font-size:clamp(3.4rem,11vw,9rem);margin:0}
+.fim h2 .it{color:var(--azul)}
+.fim .btn{background:#fff;color:#0b0b0b}
+.fim .btn:hover{background:#d9d9d6;color:#0b0b0b}
+.rod{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px;padding-top:22px;border-top:1px solid rgba(255,255,255,.3);font-size:1rem}
+.rod .rot{color:#a5a5a2}
+.rod p{margin:.4em 0 0}
+.rod a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+@media (max-width:700px){.rod{grid-template-columns:1fr}}
+
+.sobe{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.sobe.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sobe{opacity:1;transform:none}.fita path{stroke-dashoffset:0}}
+</style>
+
+<header class="g">
+  <div class="topo lim">
+    <a class="marca" href="#inicio"><img src="logo_bem_preta.png" alt="Studio Beleza e Movimento" width="66" height="46"><span><b>Beleza</b> <i>e</i> <b>Movimento</b></span></a>
+    <nav aria-label="Principal"><ul>
+      <li><a href="#aulas">Aulas</a></li><li><a href="#professores">Professores</a></li>
+      <li><a href="#horarios">Horários</a></li><li><a href="#planos">Planos</a></li><li><a href="#duvidas">Dúvidas</a></li>
+    </ul></nav>
+    <a class="btn" href="https://wa.me/5521974712297" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="abre g">
+    <svg class="fita" viewBox="0 0 1440 700" preserveAspectRatio="none" aria-hidden="true">
+      <path class="f1" d="M-40 520 C 220 380, 360 660, 600 470 S 960 160, 1160 330 S 1420 560, 1500 300"/>
+      <path class="f2" d="M-40 560 C 260 430, 380 700, 640 510 S 980 210, 1180 380 S 1420 600, 1500 350"/>
+    </svg>
+    <div class="lim">
+      <div class="abre-grid">
+        <div class="abre-txt">
+          <p class="rot">Studio de dança · Botafogo, Rio de Janeiro</p>
+          <h1 class="disp"><span><span class="it">a</span>Beleza</span><span class="l2"><span class="it">e</span>Movimento</span></h1>
+          <p class="lead">Samba de gafieira, forró, salsa, bachata, heels, hip-hop e passinho, em Botafogo.</p>
+          <div class="abre-cta">
+            <a class="btn" href="https://wa.me/5521974712297" target="_blank" rel="noopener">Quero dançar →</a>
+            <a class="btn claro" href="#horarios">Ver quadro de horários</a>
+          </div>
+        </div>
+      </div>
+      <div class="abre-pe">
+        <div><span class="rot">Turmas</span><p>Do primeiro passo ao avançado, em quatro níveis</p></div>
+        <div><span class="rot">Aulas</span><p>Seg a sex, das 18h às 21h<br>Sáb, das 16h às 18h</p></div>
+        <div><span class="rot">Onde</span><p>Botafogo · Rio de Janeiro</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="corre" aria-hidden="true"><div class="corre-tr" id="corre"></div></div>
+
+  <section class="g"><div class="lim">
+    <div class="cab sobe">
+      <div><span class="rot">O studio</span><h2 class="disp">Toda noite tem <span class="it">baile</span></h2></div>
+      <p>Danças de salão e danças urbanas lado a lado, com turma para quem nunca dançou e para quem já roda a pista.</p>
+    </div>
+    <div class="nums sobe">
+      <div class="num"><b>10</b><span>modalidades no quadro</span></div>
+      <div class="num"><b>13</b><span>turmas por semana</span></div>
+      <div class="num"><b>4</b><span>níveis, do iniciante ao inter/avançado</span></div>
+      <div class="num"><b>6</b><span>dias de aula, de segunda a sábado</span></div>
+    </div>
+  </div></section>
+
+  <section id="aulas" class="g" style="padding-top:0"><div class="lim">
+    <div class="cab sobe">
+      <div><span class="rot">Aulas</span><h2 class="disp">Escolha o seu <span class="it">compasso</span></h2></div>
+      <p>Cada cartão mostra o dia, a hora e o nível da turma. As cores são as mesmas do quadro de horários.</p>
+    </div>
+    <div class="mods" id="mods"></div>
+  </div></section>
+
+  <section id="professores" class="g" style="padding-top:0"><div class="lim prof sobe">
+    <figure><img src="foto_renan_milena.jpg" alt="Renan e Milena em passo de samba de gafieira"></figure>
+    <div>
+      <span class="rot">Quem ensina</span>
+      <h3>Renan <span class="it">e</span> Milena</h3>
+      <p>O casal à frente das turmas de samba de gafieira do studio, a dança de salão carioca de giros, pausas e muita conversa entre o par.</p>
+      <ul>
+        <li><span>Samba de gafieira · inter/avançado</span><span>terça, 19h</span></li>
+        <li><span>Samba de gafieira · iniciada</span><span>quinta, 19h</span></li>
+      </ul>
+      <a class="btn" href="https://wa.me/5521974712297" target="_blank" rel="noopener">Perguntar pela turma</a>
+    </div>
+  </div></section>
+
+  <section id="horarios" class="g escuro"><div class="lim">
+    <div class="cab sobe">
+      <div><span class="rot">Quadro de horários</span><h2 class="disp">Que dia <span class="it">você</span> dança?</h2></div>
+      <p>Cada aula tem uma hora. A cor da célula diz o nível da turma.</p>
+    </div>
+    <div class="tab-wrap"><div class="quadro" id="quadro" role="table" aria-label="Quadro de horários"></div></div>
+    <p class="dica-rolar">Arraste o quadro para o lado para ver a semana inteira →</p>
+    <div class="legenda">
+      <span><i class="bola b1"></i>turmas iniciantes</span>
+      <span><i class="bola b2"></i>turmas iniciadas</span>
+      <span><i class="bola b3"></i>turmas intermediárias</span>
+      <span><i class="bola b4"></i>turmas inter/avançadas</span>
+    </div>
+  </div></section>
+
+  <section id="planos" class="g"><div class="lim">
+    <div class="cab sobe">
+      <div><span class="rot">Planos e valores</span><h2 class="disp">Quanto mais <span class="it">tempo</span>, menos paga</h2></div>
+      <div class="alterna" role="group" aria-label="Período do plano">
+        <button aria-pressed="true" data-p="0">Mensal</button>
+        <button aria-pressed="false" data-p="1">Trimestral<em>−10%</em></button>
+        <button aria-pressed="false" data-p="2">Semestral<em>até −20%</em></button>
+      </div>
+    </div>
+    <div class="planos" id="planosG"></div>
+    <div class="extras">
+      <div><b>R$ 35</b><span>taxa de matrícula</span></div>
+      <div><b>R$ 65</b><span>aula avulsa</span></div>
+      <div><b>R$ 200</b><span>pacote com 4 aulas avulsas, validade de 2 meses</span></div>
+    </div>
+  </div></section>
+
+  <section id="duvidas" class="g" style="padding-top:0"><div class="lim faq">
+    <div class="sobe"><span class="rot">Dúvidas</span><h2 class="disp" style="font-size:clamp(2.8rem,6vw,5rem);margin:.15em 0 20px">Antes de <span class="it" style="color:var(--azul)">perguntar</span></h2>
+      <a class="btn claro" href="https://wa.me/5521974712297" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+    <div id="faq"></div>
+  </div></section>
+</main>
+
+<footer id="contato" class="fim g"><div class="lim">
+  <img src="logo_bem_branca.png" alt="" width="200" height="141" style="display:block;width:200px;height:auto;margin-bottom:34px">
+  <h2 class="disp">Vem <span class="it">dançar</span><br>com a gente</h2>
+  <p style="max-width:44ch;font-size:1.1rem;margin:20px 0 26px;color:#cfcfcc">Mande uma mensagem dizendo a dança e o dia que você quer. A gente indica a turma certa para o seu nível.</p>
+  <a class="btn" href="https://wa.me/5521974712297" target="_blank" rel="noopener">Chamar no WhatsApp →</a>
+  <div class="rod">
+    <div><span class="rot">WhatsApp</span><p><a href="https://wa.me/5521974712297" target="_blank" rel="noopener">(21) 97471-2297</a></p></div>
+    <div><span class="rot">Instagram</span><p><a href="https://www.instagram.com/studiobelezaemovimento/" target="_blank" rel="noopener">@studiobelezaemovimento</a></p></div>
+    <div><span class="rot">Onde</span><p>Botafogo · Rio de Janeiro</p></div>
+  </div>
+  <p style="margin-top:40px;font-size:.8rem;color:#a5a5a2">© Studio Beleza e Movimento</p>
+</div></footer>
+
+<script>
+// Quadro de horários do studio (grade_bem.jpg). Nível: 1 iniciante, 2 iniciada, 3 intermediária, 4 inter/avançada.
+const DIAS=['seg','ter','qua','qui','sex','sáb'];
+const HORAS=['16h','17h','18h','19h','20h'];
+const AULAS=[
+ ['sáb','16h','forró e samba',1],['sáb','17h','samba no pé',2],
+ ['ter','18h','heels',1],['qui','18h','salsa e bachata',2],['sex','18h','jazz funk',1],
+ ['ter','19h','samba de gafieira',4],['qui','19h','samba de gafieira',2],['sex','19h','forró',2],
+ ['seg','20h','funk/passinho',1],['ter','20h','samba funkeado',3],['qua','20h','forró',3],['qui','20h','forró',4],['sex','20h','hip-hop',1]];
+const NIVEL=['','iniciante','iniciada','intermediária','inter/avançada'];
+const DIA_LONGO={seg:'segunda',ter:'terça',qua:'quarta',qui:'quinta',sex:'sexta','sáb':'sábado'};
+const MODS=[
+ ['samba de gafieira','A dança de salão carioca: condução, giros, pausas e malandragem no compasso do samba.'],
+ ['forró','Dois pra lá, dois pra cá, e muito mais que isso: abraço, conexão e giros.'],
+ ['salsa e bachata','Os dois ritmos latinos na mesma aula: a salsa rápida e a bachata colada.'],
+ ['samba funkeado','O samba de gafieira encontra o funk carioca. Para quem já tem base.'],
+ ['samba no pé','O samba de passista, dançado sozinho, com o pé no chão e o corpo no ritmo.'],
+ ['forró e samba','Primeiros passos nas duas danças de salão mais pedidas do Rio.'],
+ ['heels','Coreografia de salto alto: postura, presença e confiança.'],
+ ['jazz funk','Técnica do jazz com a atitude do funk: coreografia com muita energia.'],
+ ['hip-hop','Grooves, bases e as danças que nasceram nas ruas.'],
+ ['funk/passinho','O passinho carioca: footwork rápido e estilo próprio.']];
+const PLANOS=[ // [nome, detalhe, mensal, trimestral, semestral]
+ ['1 turma','',159,429,759],['2 turmas','',289,779,1389],['3 turmas','',409,1099,1959],
+ ['Passe livre','iniciante',499,1349,2539],['Passe livre','completo',599,1619,3049]];
+const FAQ=[
+ ['Nunca dancei. Por onde começo?','Pelas turmas iniciantes: forró e samba (sábado, 16h), heels (terça, 18h), jazz funk (sexta, 18h), hip-hop (sexta, 20h) e funk/passinho (segunda, 20h). Na dúvida, chame no WhatsApp que a gente indica a turma certa.'],
+ ['O que querem dizer os níveis?','São quatro, do primeiro contato ao avançado: iniciante, iniciada, intermediária e inter/avançada. Cada turma do quadro tem a cor do seu nível.'],
+ ['Como funcionam os planos?','Você escolhe quantas turmas quer fazer: 1, 2 ou 3. Os planos de passe livre dão acesso a mais turmas, no nível iniciante ou completo. Todos podem ser pagos por mês, por trimestre (10% de desconto) ou por semestre (até 20% de desconto).'],
+ ['Posso fazer uma aula só?','Pode. A aula avulsa custa R$ 65, e o pacote com 4 avulsas sai por R$ 200, com validade de 2 meses.'],
+ ['Tem taxa de matrícula?','Tem: R$ 35, cobrada uma vez.'],
+ ['Onde fica o studio?','Em Botafogo, no Rio de Janeiro. Mande uma mensagem no WhatsApp (21) 97471-2297 que a gente passa o endereço.']];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const brl=v=>'R$ '+v.toLocaleString('pt-BR');
+
+const pal=MODS.map(m=>m[0][0].toUpperCase()+m[0].slice(1)); // os mesmos nomes do quadro de horários
+const um=pal.map((p,i)=>`<span class="${i%2?'it':''}">${p}</span><span>✦</span>`).join('');
+$('#corre').innerHTML=um+um;
+
+$('#mods').innerHTML=MODS.map((m,i)=>{
+  const q=AULAS.filter(a=>a[2]===m[0]);
+  return `<article class="mod sobe" data-n="${String(i+1).padStart(2,'0')}"><h3>${esc(m[0])}</h3><p>${esc(m[1])}</p>
+  <div class="quando">${q.map(a=>`<span><i class="bola b${a[3]}"></i>${DIA_LONGO[a[0]]}, ${a[1]} · ${NIVEL[a[3]]}</span>`).join('')}</div></article>`}).join('');
+
+let h='<div></div>'+DIAS.map(d=>`<div class="dia" role="columnheader">${d}</div>`).join('');
+for(const hr of HORAS){
+  h+=`<div class="hora" role="rowheader">${hr}</div>`;
+  for(const d of DIAS){
+    const a=AULAS.find(x=>x[0]===d&&x[1]===hr);
+    h+=a?`<div class="cel c${a[3]}" role="cell" title="${esc(a[2])} · turma ${NIVEL[a[3]]}">${esc(a[2])}</div>`:'<div class="cel v" role="cell"></div>';
+  }
+}
+$('#quadro').innerHTML=h;
+
+let per=0;
+const MESES=[1,3,6], NOME=['por mês','por trimestre','por semestre'];
+function planos(){
+  $('#planosG').innerHTML=PLANOS.map(p=>{
+    const v=p[2+per], mens=p[2], meses=MESES[per];
+    const eco=per?`economia de ${brl(mens*meses-v)} · ${brl(Math.round(v/meses))}/mês`:'';
+    return `<div class="plano ${p[1]?'livre':''}"><h3>${esc(p[0])}${p[1]?`<small>${esc(p[1])}</small>`:'<small>&nbsp;</small>'}</h3>
+      <div class="preco"><sup>R$</sup>${v.toLocaleString('pt-BR')}</div><p class="sub">${NOME[per]}</p><p class="eco">${eco}</p>
+      <a class="btn ${p[1]?'':'claro'}" href="https://wa.me/5521974712297" target="_blank" rel="noopener">Quero este</a></div>`}).join('');
+}
+document.querySelectorAll('.alterna button').forEach(b=>b.addEventListener('click',()=>{per=+b.dataset.p;document.querySelectorAll('.alterna button').forEach(x=>x.setAttribute('aria-pressed',x===b));planos()}));
+planos();
+
+$('#faq').innerHTML=FAQ.map((f,i)=>`<details ${i===0?'open':''}><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.sobe').forEach(el=>io.observe(el));
+</script>
