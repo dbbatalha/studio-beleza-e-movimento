@@ -1,6 +1,17 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Studio de dança em Botafogo, Rio de Janeiro: samba de gafieira, forró, salsa e bachata, samba no pé, heels, jazz funk, hip-hop e funk/passinho.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Studio Beleza e Movimento">
+<meta property="og:description" content="Studio de dança em Botafogo, Rio de Janeiro: samba de gafieira, forró, salsa e bachata, samba no pé, heels, jazz funk, hip-hop e funk/passinho.">
+<meta property="og:url" content="https://dbbatalha.github.io/studio-beleza-e-movimento/">
+<meta property="og:image" content="https://dbbatalha.github.io/studio-beleza-e-movimento/foto_renan_milena.jpg">
+<meta property="og:locale" content="pt_BR">
 <title>Studio Beleza e Movimento</title>
 <link rel="icon" href="logo_bem_preta.png">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -13,6 +24,12 @@
   --sans:'Inter',system-ui,-apple-system,sans-serif;
   color-scheme:light;
 }
+/* Documento completo (08/12/2026): no GitHub não há a moldura das páginas do Claude, então o básico vem daqui.
+   text-size-adjust desligado: sem isso o navegador do celular aumenta só alguns parágrafos. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--papel);color:var(--tinta);font-family:var(--sans);font-size:16px;line-height:1.55;overflow-x:hidden}
@@ -51,6 +68,7 @@ nav a:hover::after{right:0}
 .abre h1{font-size:clamp(3rem,13vw,12.5rem);margin:0}
 .abre h1 .l2{display:block;padding-left:12vw}
 .abre h1 .it{font-size:.62em;color:var(--azul);margin-right:.08em}
+@media (max-width:560px){.abre h1 .it{margin-right:.16em}}
 .abre .lead{font-family:var(--serif);font-size:clamp(1.4rem,2.3vw,1.85rem);line-height:1.15;margin:26px 0 0;max-width:24ch}
 .abre-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .foto-casal{position:relative;z-index:2;align-self:stretch;min-height:520px;border-radius:6px 6px 0 0;overflow:hidden;background:#1a1a1a;margin-top:40px}
@@ -186,6 +204,8 @@ details p{margin:0 0 22px;color:var(--tinta2);max-width:62ch}
 .sobe.vis{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sobe{opacity:1;transform:none}.fita path{stroke-dashoffset:0}}
 </style>
+</head>
+<body>
 
 <header class="g">
   <div class="topo lim">
@@ -248,10 +268,10 @@ details p{margin:0 0 22px;color:var(--tinta2);max-width:62ch}
   </div></section>
 
   <section id="professores" class="g" style="padding-top:0"><div class="lim prof sobe">
-    <figure><img src="foto_renan_milena.jpg" alt="Renan e Milena em passo de samba de gafieira"></figure>
+    <figure><img src="foto_renan_milena.jpg" alt="Milena e Renan em passo de samba de gafieira"></figure>
     <div>
       <span class="rot">Quem ensina</span>
-      <h3>Renan <span class="it">e</span> Milena</h3>
+      <h3>Milena <span class="it">e</span> Renan</h3>
       <p>O casal à frente das turmas de samba de gafieira do studio, a dança de salão carioca de giros, pausas e muita conversa entre o par.</p>
       <ul>
         <li><span>Samba de gafieira · inter/avançado</span><span>terça, 19h</span></li>
@@ -387,3 +407,5 @@ $('#faq').innerHTML=FAQ.map((f,i)=>`<details ${i===0?'open':''}><summary>${esc(f
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.sobe').forEach(el=>io.observe(el));
 </script>
+</body>
+</html>
