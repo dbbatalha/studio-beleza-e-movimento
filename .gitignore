@@ -1,7 +1,3 @@
-# imagens de origem (material do studio) ficam só no Mac
-endereco_bem.jpg
-grade_bem.jpg
-renan_milena.jpg
-unnamed.jpg
-logo_studio_beleza_moviemtno.jpg
+# material de origem do studio (fotos e imagens originais): fica só no Mac
+origem/
 .DS_Store

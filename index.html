@@ -8,10 +8,10 @@
 <meta property="og:title" content="Studio Beleza e Movimento">
 <meta property="og:description" content="Studio de dança em Botafogo, Rio de Janeiro: samba de gafieira, forró, salsa e bachata, samba no pé, heels, jazz funk, hip-hop e funk/passinho.">
 <meta property="og:url" content="https://dbbatalha.github.io/studio-beleza-e-movimento/">
-<meta property="og:image" content="https://dbbatalha.github.io/studio-beleza-e-movimento/foto_renan_milena.jpg">
+<meta property="og:image" content="https://dbbatalha.github.io/studio-beleza-e-movimento/img/foto_renan_milena.jpg">
 <meta property="og:locale" content="pt_BR">
 <title>Studio Beleza e Movimento</title>
-<link rel="icon" href="logo_bem_preta.png">
+<link rel="icon" href="img/logo_bem_preta.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -129,6 +129,16 @@ section{padding-block:96px}
 .prof li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--linha);font-size:.95rem}
 .prof li span:last-child{color:var(--tinta2)}
 @media (max-width:820px){.prof{grid-template-columns:1fr;gap:28px}}
+.equipe-cab{margin:72px 0 22px}
+.equipe{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.membro{min-width:0}
+.membro figure{margin:0 0 14px;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:#1a1a1a}
+.membro figure img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.membro h4{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1;margin:0 0 .25em}
+.membro .estilo{margin:0 0 10px;color:var(--azul);font-style:italic}
+.membro ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--linha)}
+.membro li{padding:7px 0;border-bottom:1px solid var(--linha);font-size:.86rem;color:var(--tinta2)}
+@media (max-width:900px){.equipe{grid-template-columns:repeat(2,1fr);gap:16px}}
 
 .escuro{background:var(--marinho);color:var(--sobre)}
 .escuro .rot,.escuro .cab p{color:#a5a5a2}
@@ -211,7 +221,7 @@ details p{margin:0 0 22px;color:var(--tinta2);max-width:62ch}
 
 <header class="g">
   <div class="topo lim">
-    <a class="marca" href="#inicio"><img src="logo_bem_preta.png" alt="Studio Beleza e Movimento" width="66" height="46"><span><b>Beleza</b> <i>e</i> <b>Movimento</b></span></a>
+    <a class="marca" href="#inicio"><img src="img/logo_bem_preta.png" alt="Studio Beleza e Movimento" width="66" height="46"><span><b>Beleza</b> <i>e</i> <b>Movimento</b></span></a>
     <nav aria-label="Principal"><ul>
       <li><a href="#aulas">Aulas</a></li><li><a href="#professores">Professores</a></li>
       <li><a href="#horarios">Horários</a></li><li><a href="#planos">Planos</a></li><li><a href="#duvidas">Dúvidas</a></li>
@@ -270,7 +280,7 @@ details p{margin:0 0 22px;color:var(--tinta2);max-width:62ch}
   </div></section>
 
   <section id="professores" class="g" style="padding-top:0"><div class="lim prof sobe">
-    <figure><img src="foto_renan_milena.jpg" alt="Milena e Renan em passo de samba de gafieira"></figure>
+    <figure><img src="img/foto_renan_milena.jpg" alt="Milena e Renan em passo de samba de gafieira"></figure>
     <div>
       <span class="rot">Quem ensina</span>
       <h3>Milena <span class="it">e</span> Renan</h3>
@@ -281,6 +291,10 @@ details p{margin:0 0 22px;color:var(--tinta2);max-width:62ch}
       </ul>
       <a class="btn" href="https://wa.me/5521974712297" target="_blank" rel="noopener">Perguntar pela turma</a>
     </div>
+  </div>
+  <div class="lim">
+    <div class="equipe-cab sobe"><span class="rot">Também ensinam no studio</span></div>
+    <div class="equipe sobe" id="equipe"></div>
   </div></section>
 
   <section id="horarios" class="g escuro"><div class="lim">
@@ -323,7 +337,7 @@ details p{margin:0 0 22px;color:var(--tinta2);max-width:62ch}
 </main>
 
 <footer id="contato" class="fim g"><div class="lim">
-  <img src="logo_bem_branca.png" alt="" width="200" height="141" style="display:block;width:200px;height:auto;margin-bottom:34px">
+  <img src="img/logo_bem_branca.png" alt="" width="200" height="141" style="display:block;width:200px;height:auto;margin-bottom:34px">
   <h2 class="disp">Vem <span class="it">dançar</span><br>com a gente</h2>
   <p style="max-width:44ch;font-size:1.1rem;margin:20px 0 26px;color:#cfcfcc">Mande uma mensagem dizendo a dança e o dia que você quer. A gente indica a turma certa para o seu nível.</p>
   <a class="btn" href="https://wa.me/5521974712297" target="_blank" rel="noopener">Chamar no WhatsApp →</a>
@@ -336,7 +350,7 @@ details p{margin:0 0 22px;color:var(--tinta2);max-width:62ch}
 </div></footer>
 
 <script>
-// Quadro de horários do studio (grade_bem.jpg). Nível: 1 iniciante, 2 iniciada, 3 intermediária, 4 inter/avançada.
+// Quadro de horários do studio (origem/grade_bem.jpg). Nível: 1 iniciante, 2 iniciada, 3 intermediária, 4 inter/avançada.
 const DIAS=['seg','ter','qua','qui','sex','sáb'];
 const HORAS=['16h','17h','18h','19h','20h'];
 const AULAS=[
@@ -360,8 +374,15 @@ const MODS=[
 const PLANOS=[ // [nome, detalhe, mensal, trimestral, semestral]
  ['1 turma','',159,429,759],['2 turmas','',289,779,1389],['3 turmas','',409,1099,1959],
  ['Passe livre','iniciante',499,1349,2539],['Passe livre','completo',599,1619,3049]];
+// Professores (além de Milena e Renan): [nome, modalidade, foto, modalidades do quadro AULAS]
+const EQUIPE=[
+ ['Pablo e Bellinha','salsa e bachata','img/pablo_bellinha.jpg',['salsa e bachata']],
+ ['Diana Bianki','jazz funk','img/diana_bianki.jpg',['jazz funk']],
+ ['Idayá Oliver','funk/passinho','img/idaya_oliver.jpg',['funk/passinho']],
+ ['Renan Feu','forró','img/renan_feu.jpg',['forró']]];
 const FAQ=[
  ['Nunca dancei. Por onde começo?','Pelas turmas iniciantes: forró e samba (sábado, 16h), heels (terça, 18h), jazz funk (sexta, 18h), hip-hop (sexta, 20h) e funk/passinho (segunda, 20h). Na dúvida, chame no WhatsApp que a gente indica a turma certa.'],
+ ['Preciso de par para começar?','Não. Pode vir sozinho ou sozinha, inclusive nas danças a dois, como samba de gafieira, forró, salsa e bachata: os pares se formam na própria aula.'],
  ['O que querem dizer os níveis?','São quatro, do primeiro contato ao avançado: iniciante, iniciada, intermediária e inter/avançada. Cada turma do quadro tem a cor do seu nível.'],
  ['Como funcionam os planos?','Você escolhe quantas turmas quer fazer: 1, 2 ou 3. Os planos de passe livre dão acesso a mais turmas, no nível iniciante ou completo. Todos podem ser pagos por mês, por trimestre (10% de desconto) ou por semestre (até 20% de desconto).'],
  ['Posso fazer uma aula só?','Pode. A aula avulsa custa R$ 65, e o pacote com 4 avulsas sai por R$ 200, com validade de 2 meses.'],
@@ -404,6 +425,10 @@ function planos(){
 document.querySelectorAll('.alterna button').forEach(b=>b.addEventListener('click',()=>{per=+b.dataset.p;document.querySelectorAll('.alterna button').forEach(x=>x.setAttribute('aria-pressed',x===b));planos()}));
 planos();
 
+$('#equipe').innerHTML=EQUIPE.map(([nome,mod,foto,mods])=>{
+  const turmas=AULAS.filter(a=>mods.includes(a[2])).map(a=>`<li>${DIA_LONGO[a[0]]}, ${a[1]} · ${NIVEL[a[3]]}</li>`).join('');
+  return `<article class="membro"><figure><img src="${foto}" alt="${esc(nome)}, ${esc(mod)}" width="800" height="1200"></figure><h4>${esc(nome)}</h4><div class="estilo">${esc(mod)}</div><ul>${turmas}</ul></article>`;
+}).join('');
 $('#faq').innerHTML=FAQ.map((f,i)=>`<details ${i===0?'open':''}><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
